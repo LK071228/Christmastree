@@ -1,0 +1,1719 @@
+None selected 
+
+Skip to content
+Using Gmail with screen readers
+app.suyu@gmail.com 
+Enable desktop notifications for Gmail.
+   OK  No thanks
+Conversations
+
+appsuyu@gmail.com
+appsuyu@gmail.com
+app.suyu@gmail.com. Press tab to insert.
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>顶级奢华交互式圣诞树 | 终极圣诞体验</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Great+Vibes&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-gold: linear-gradient(45deg, #ffd700, #ffed4e, #ffd700);
+            --primary-red: linear-gradient(45deg, #ff3333, #ff6666, #ff3333);
+            --primary-green: linear-gradient(45deg, #00cc66, #33ff99, #00cc66);
+            --primary-blue: linear-gradient(45deg, #3366ff, #6699ff, #3366ff);
+            --primary-purple: linear-gradient(45deg, #cc33ff, #ff66ff, #cc33ff);
+        }
+        
+        body {
+            font-family: 'Playfair Display', serif;
+            background: radial-gradient(ellipse at center, #0a0a2a 0%, #000033 50%, #00001a 100%);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="%23ffd700" opacity="0.8"/><circle cx="16" cy="16" r="8" fill="%23ff3333" opacity="0.9"/></svg>') 16 16, auto;
+            position: relative;
+        }
+        
+        /* 3D星空背景 */
+        .star-field {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            perspective: 1000px;
+        }
+        
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            animation: starTwinkle 5s infinite;
+        }
+        
+        @keyframes starTwinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+        
+        /* 极光效果 */
+        .aurora {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 40%;
+            z-index: -1;
+            opacity: 0.6;
+            background: linear-gradient(0deg, 
+                transparent 0%, 
+                rgba(0, 255, 255, 0.1) 20%,
+                rgba(0, 255, 128, 0.2) 40%,
+                rgba(128, 0, 255, 0.1) 60%,
+                transparent 100%
+            );
+            animation: auroraFlow 15s infinite linear;
+            filter: blur(20px);
+        }
+        
+        @keyframes auroraFlow {
+            0% { transform: translateX(0%) skewY(5deg); }
+            100% { transform: translateX(100%) skewY(5deg); }
+        }
+        
+        /* 主标题 */
+        .main-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 30px;
+            z-index: 1000;
+            text-align: center;
+            background: radial-gradient(ellipse at center, rgba(0,0,0,0.7) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        
+        .main-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 5rem;
+            background: var(--primary-gold);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 
+                0 0 30px rgba(255, 215, 0, 0.5),
+                0 0 60px rgba(255, 215, 0, 0.3);
+            margin-bottom: 10px;
+            animation: titleGlow 4s infinite alternate;
+            filter: drop-shadow(0 5px 15px rgba(0,0,0,0.5));
+        }
+        
+        @keyframes titleGlow {
+            0% { filter: drop-shadow(0 5px 15px rgba(255, 215, 0, 0.5)); }
+            100% { filter: drop-shadow(0 5px 25px rgba(255, 100, 0, 0.8)); }
+        }
+        
+        .subtitle {
+            font-size: 1.8rem;
+            color: #a3e4ff;
+            text-shadow: 0 0 10px rgba(0, 200, 255, 0.7);
+            font-family: 'Dancing Script', cursive;
+            letter-spacing: 2px;
+        }
+        
+        /* 圣诞树容器 */
+        .tree-container {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100vw;
+            height: 85vh;
+            z-index: 10;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+        }
+        
+        /* 豪华圣诞树 */
+        .luxury-tree {
+            position: relative;
+            width: 700px;
+            height: 800px;
+            filter: drop-shadow(0 0 30px rgba(0, 255, 0, 0.3));
+        }
+        
+        /* 树叶层 - 使用多层实现3D效果 */
+        .tree-layer {
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-left: 180px solid transparent;
+            border-right: 180px solid transparent;
+            border-bottom: 220px solid;
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.3));
+        }
+        
+        .tree-layer-1 {
+            border-bottom-color: #005500;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1;
+        }
+        
+        .tree-layer-2 {
+            border-bottom-color: #007700;
+            bottom: 150px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-left-width: 160px;
+            border-right-width: 160px;
+            border-bottom-width: 200px;
+            z-index: 2;
+        }
+        
+        .tree-layer-3 {
+            border-bottom-color: #009900;
+            bottom: 290px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-left-width: 140px;
+            border-right-width: 140px;
+            border-bottom-width: 180px;
+            z-index: 3;
+        }
+        
+        .tree-layer-4 {
+            border-bottom-color: #00bb00;
+            bottom: 420px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-left-width: 120px;
+            border-right-width: 120px;
+            border-bottom-width: 160px;
+            z-index: 4;
+        }
+        
+        .tree-layer-5 {
+            border-bottom-color: #00dd00;
+            bottom: 530px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-left-width: 100px;
+            border-right-width: 100px;
+            border-bottom-width: 140px;
+            z-index: 5;
+        }
+        
+        /* 豪华树干 */
+        .luxury-trunk {
+            position: absolute;
+            width: 80px;
+            height: 120px;
+            background: linear-gradient(45deg, #5d2906, #8b4513, #5d2906);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 20px 20px 0 0;
+            z-index: 0;
+            box-shadow: 
+                inset 0 10px 20px rgba(0,0,0,0.5),
+                0 5px 30px rgba(139, 69, 19, 0.8);
+        }
+        
+        /* 树上的条纹装饰 */
+        .tree-stripe {
+            position: absolute;
+            height: 15px;
+            background: var(--primary-gold);
+            z-index: 6;
+            border-radius: 10px;
+            box-shadow: 0 0 15px gold;
+        }
+        
+        /* 豪华树顶星 */
+        .luxury-star {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: var(--primary-gold);
+            clip-path: polygon(
+                50% 0%, 61% 35%, 98% 35%, 
+                68% 57%, 79% 91%, 50% 70%, 
+                21% 91%, 32% 57%, 2% 35%, 39% 35%
+            );
+            bottom: 630px;
+            left: 50%;
+            transform: translateX(-50%) rotate(15deg);
+            z-index: 20;
+            animation: starRotate 20s infinite linear, starPulse 3s infinite alternate;
+            box-shadow: 
+                0 0 60px rgba(255, 215, 0, 0.8),
+                0 0 120px rgba(255, 215, 0, 0.5),
+                0 0 200px rgba(255, 215, 0, 0.3);
+        }
+        
+        @keyframes starRotate {
+            0% { transform: translateX(-50%) rotate(0deg); }
+            100% { transform: translateX(-50%) rotate(360deg); }
+        }
+        
+        @keyframes starPulse {
+            0% { filter: brightness(1) drop-shadow(0 0 30px gold); }
+            100% { filter: brightness(1.5) drop-shadow(0 0 50px orange); }
+        }
+        
+        /* 豪华装饰品 */
+        .luxury-ornament {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            z-index: 15;
+            filter: drop-shadow(0 0 15px currentColor);
+            transition: all 0.5s ease;
+            cursor: pointer;
+        }
+        
+        .luxury-ornament:hover {
+            transform: scale(1.3) rotate(180deg);
+            filter: drop-shadow(0 0 25px currentColor) brightness(1.5);
+        }
+        
+        /* 动态彩灯串 */
+        .light-string {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 12;
+        }
+        
+        .luxury-light {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            animation: lightTwinkle 2s infinite alternate;
+            box-shadow: 0 0 20px currentColor;
+        }
+        
+        @keyframes lightTwinkle {
+            0% { opacity: 0.4; transform: scale(0.8); filter: blur(1px); }
+            100% { opacity: 1; transform: scale(1.2); filter: blur(0); }
+        }
+        
+        /* 礼物区域 */
+        .gift-display {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 800px;
+            height: 180px;
+            z-index: 5;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+        }
+        
+        .luxury-gift {
+            position: relative;
+            margin: 0 15px;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            overflow: hidden;
+        }
+        
+        .luxury-gift:hover {
+            transform: translateY(-30px) scale(1.1) rotate(5deg);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.7);
+        }
+        
+        .luxury-gift::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.2) 50%, transparent 70%);
+            z-index: 2;
+        }
+        
+        .gift-ribbon {
+            position: absolute;
+            background: var(--primary-gold);
+            z-index: 3;
+            box-shadow: 0 0 15px gold;
+        }
+        
+        .ribbon-horizontal {
+            width: 100%;
+            height: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        
+        .ribbon-vertical {
+            width: 20px;
+            height: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        /* 交互效果 */
+        .interactive-effect {
+            position: absolute;
+            pointer-events: none;
+            z-index: 1000;
+            transform: translate(-50%, -50%);
+        }
+        
+        /* 豪华烟花效果 */
+        .luxury-firework {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            animation: fireworkLaunch 1.8s forwards cubic-bezier(0.215, 0.61, 0.355, 1);
+        }
+        
+        @keyframes fireworkLaunch {
+            0% { transform: translateY(0); opacity: 1; }
+            80% { opacity: 1; }
+            100% { transform: translateY(-400px); opacity: 0; }
+        }
+        
+        /* 雪花效果 */
+        .luxury-snow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+        
+        .snowflake {
+            position: absolute;
+            color: white;
+            font-size: 24px;
+            opacity: 0.9;
+            animation: snowFall linear infinite;
+            filter: drop-shadow(0 0 5px white);
+        }
+        
+        @keyframes snowFall {
+            to { transform: translateY(100vh) rotate(360deg); }
+        }
+        
+        /* 豪华控制面板 */
+        .luxury-controls {
+            position: fixed;
+            top: 50%;
+            right: 30px;
+            transform: translateY(-50%);
+            background: rgba(10, 20, 40, 0.85);
+            border-radius: 25px;
+            padding: 25px;
+            z-index: 1000;
+            border: 3px solid;
+            border-image: var(--primary-gold) 1;
+            box-shadow: 
+                0 0 40px rgba(255, 215, 0, 0.5),
+                inset 0 0 30px rgba(255, 215, 0, 0.2);
+            min-width: 320px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .controls-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.8rem;
+            text-align: center;
+            margin-bottom: 20px;
+            background: var(--primary-gold);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+        }
+        
+        .stats-panel {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+        
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 1.2rem;
+        }
+        
+        .stat-value {
+            color: #ffd700;
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+        
+        .controls-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .luxury-btn {
+            background: linear-gradient(45deg, #1a1a2e, #16213e);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 15px;
+            font-family: inherit;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .luxury-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        .luxury-btn:hover::before {
+            left: 100%;
+        }
+        
+        .luxury-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+        }
+        
+        .luxury-btn:active {
+            transform: translateY(0);
+        }
+        
+        .luxury-btn.red {
+            background: var(--primary-red);
+        }
+        
+        .luxury-btn.green {
+            background: var(--primary-green);
+        }
+        
+        .luxury-btn.blue {
+            background: var(--primary-blue);
+        }
+        
+        .luxury-btn.purple {
+            background: var(--primary-purple);
+        }
+        
+        .luxury-btn.gold {
+            background: var(--primary-gold);
+            color: #333;
+        }
+        
+        /* 节日消息 */
+        .festive-message {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: rgba(0, 20, 40, 0.85);
+            border-radius: 20px;
+            padding: 20px;
+            max-width: 400px;
+            z-index: 100;
+            border-left: 5px solid;
+            border-image: var(--primary-gold) 1;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.4);
+            backdrop-filter: blur(5px);
+            animation: messageFloat 6s infinite ease-in-out;
+        }
+        
+        @keyframes messageFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .message-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            color: #ffd700;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 1200px) {
+            .luxury-tree {
+                width: 600px;
+                height: 700px;
+            }
+            
+            .tree-layer {
+                border-left-width: 150px;
+                border-right-width: 150px;
+                border-bottom-width: 180px;
+            }
+            
+            .tree-layer-2 {
+                border-left-width: 130px;
+                border-right-width: 130px;
+                border-bottom-width: 160px;
+            }
+            
+            .tree-layer-3 {
+                border-left-width: 110px;
+                border-right-width: 110px;
+                border-bottom-width: 140px;
+            }
+            
+            .tree-layer-4 {
+                border-left-width: 90px;
+                border-right-width: 90px;
+                border-bottom-width: 120px;
+            }
+            
+            .tree-layer-5 {
+                border-left-width: 70px;
+                border-right-width: 70px;
+                border-bottom-width: 100px;
+                bottom: 440px;
+            }
+            
+            .luxury-star {
+                bottom: 540px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .luxury-controls {
+                position: relative;
+                top: auto;
+                right: auto;
+                transform: none;
+                margin: 30px auto;
+                width: 90%;
+            }
+            
+            .main-header {
+                position: relative;
+                padding-top: 40px;
+            }
+            
+            .main-title {
+                font-size: 3.5rem;
+            }
+            
+            .tree-container {
+                height: 70vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 星空背景 -->
+    <div class="star-field" id="starField"></div>
+    
+    <!-- 极光效果 -->
+    <div class="aurora"></div>
+    
+    <!-- 主标题 -->
+    <div class="main-header">
+        <h1 class="main-title">顶级奢华圣诞树</h1>
+        <p class="subtitle">体验前所未有的节日魔法</p>
+    </div>
+    
+    <!-- 豪华控制面板 -->
+    <div class="luxury-controls">
+        <h2 class="controls-title">节日控制中心</h2>
+        
+        <div class="stats-panel">
+            <div class="stat-item">
+                <span>点击次数:</span>
+                <span class="stat-value" id="clickCount">0</span>
+            </div>
+            <div class="stat-item">
+                <span>装饰品:</span>
+                <span class="stat-value" id="ornamentCount">18</span>
+            </div>
+            <div class="stat-item">
+                <span>彩灯:</span>
+                <span class="stat-value" id="lightCount">36</span>
+            </div>
+            <div class="stat-item">
+                <span>礼物:</span>
+                <span class="stat-value" id="giftCount">8</span>
+            </div>
+            <div class="stat-item">
+                <span>魔法等级:</span>
+                <span class="stat-value" id="magicLevel">1</span>
+            </div>
+        </div>
+        
+        <div class="controls-grid">
+            <button class="luxury-btn red" id="addOrnaments">
+                <i class="fas fa-gem"></i> 添加宝石
+            </button>
+            <button class="luxury-btn green" id="addLights">
+                <i class="fas fa-lightbulb"></i> 豪华彩灯
+            </button>
+            <button class="luxury-btn blue" id="addGifts">
+                <i class="fas fa-gift"></i> 豪华礼物
+            </button>
+            <button class="luxury-btn purple" id="fireworksBtn">
+                <i class="fas fa-fire"></i> 豪华烟花
+            </button>
+            <button class="luxury-btn" id="musicToggle">
+                <i class="fas fa-music"></i> <span id="musicStatus">音乐:开</span>
+            </button>
+            <button class="luxury-btn green" id="snowToggle">
+                <i class="fas fa-snowflake"></i> <span id="snowStatus">雪花:开</span>
+            </button>
+            <button class="luxury-btn blue" id="twinkleMode">
+                <i class="fas fa-star"></i> 闪烁模式
+            </button>
+            <button class="luxury-btn gold" id="magicBoost">
+                <i class="fas fa-magic"></i> 魔法增强
+            </button>
+        </div>
+    </div>
+    
+    <!-- 雪花效果 -->
+    <div class="luxury-snow" id="luxurySnow"></div>
+    
+    <!-- 圣诞树容器 -->
+    <div class="tree-container">
+        <div class="luxury-tree" id="luxuryTree">
+            <!-- 圣诞树层 -->
+            <div class="tree-layer tree-layer-1"></div>
+            <div class="tree-layer tree-layer-2"></div>
+            <div class="tree-layer tree-layer-3"></div>
+            <div class="tree-layer tree-layer-4"></div>
+            <div class="tree-layer tree-layer-5"></div>
+            
+            <!-- 树干 -->
+            <div class="luxury-trunk"></div>
+            
+            <!-- 树顶星 -->
+            <div class="luxury-star"></div>
+            
+            <!-- 彩灯串 -->
+            <div class="light-string" id="lightString"></div>
+            
+            <!-- 装饰品将通过JS添加 -->
+        </div>
+        
+        <!-- 礼物展示区 -->
+        <div class="gift-display" id="giftDisplay"></div>
+    </div>
+    
+    <!-- 节日消息 -->
+    <div class="festive-message" id="festiveMessage">
+        <h3 class="message-title">节日魔法指南</h3>
+        <p>✨ 点击屏幕任意位置释放节日魔法</p>
+        <p>🎄 点击装饰品可以与之互动</p>
+        <p>🎁 点击礼物盒会有惊喜</p>
+        <p>🌟 使用控制面板定制您的圣诞体验</p>
+        <p>🎶 更多点击 = 更多魔法！</p>
+    </div>
+    
+    <!-- 背景音乐 -->
+    <audio id="bgMusic" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-christmas-is-coming-1195.mp3" type="audio/mpeg">
+    </audio>
+    
+    <!-- 音效 -->
+    <audio id="ornamentSound">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-magic-sparkles-3006.mp3" type="audio/mpeg">
+    </audio>
+    
+    <audio id="giftSound">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-winning-chimes-2015.mp3" type="audio/mpeg">
+    </audio>
+    
+    <script>
+        // 初始化变量
+        let clickCount = 0;
+        let ornamentCount = 18;
+        let lightCount = 36;
+        let giftCount = 8;
+        let magicLevel = 1;
+        let isMusicPlaying = true;
+        let isSnowing = true;
+        let isTwinkleMode = false;
+        let isMagicBoostActive = false;
+        
+        // 获取DOM元素
+        const starField = document.getElementById('starField');
+        const luxuryTree = document.getElementById('luxuryTree');
+        const lightString = document.getElementById('lightString');
+        const giftDisplay = document.getElementById('giftDisplay');
+        const luxurySnow = document.getElementById('luxurySnow');
+        const festiveMessage = document.getElementById('festiveMessage');
+        
+        // 计数器元素
+        const clickCountElement = document.getElementById('clickCount');
+        const ornamentCountElement = document.getElementById('ornamentCount');
+        const lightCountElement = document.getElementById('lightCount');
+        const giftCountElement = document.getElementById('giftCount');
+        const magicLevelElement = document.getElementById('magicLevel');
+        
+        // 控制按钮
+        const musicToggle = document.getElementById('musicToggle');
+        const musicStatus = document.getElementById('musicStatus');
+        const snowToggle = document.getElementById('snowToggle');
+        const snowStatus = document.getElementById('snowStatus');
+        const addOrnamentsBtn = document.getElementById('addOrnaments');
+        const addLightsBtn = document.getElementById('addLights');
+        const addGiftsBtn = document.getElementById('addGifts');
+        const fireworksBtn = document.getElementById('fireworksBtn');
+        const twinkleModeBtn = document.getElementById('twinkleMode');
+        const magicBoostBtn = document.getElementById('magicBoost');
+        
+        // 音频元素
+        const bgMusic = document.getElementById('bgMusic');
+        const ornamentSound = document.getElementById('ornamentSound');
+        const giftSound = document.getElementById('giftSound');
+        
+        // 颜色数组
+        const jewelColors = [
+            'rgba(255, 0, 0, 0.9)',    // 红宝石
+            'rgba(0, 255, 0, 0.9)',    // 翡翠
+            'rgba(0, 0, 255, 0.9)',    // 蓝宝石
+            'rgba(255, 215, 0, 0.9)',  // 黄金
+            'rgba(255, 0, 255, 0.9)',  // 紫水晶
+            'rgba(0, 255, 255, 0.9)',  // 海蓝宝石
+            'rgba(255, 165, 0, 0.9)',  // 橙色宝石
+            'rgba(192, 192, 192, 0.9)' // 银
+        ];
+        
+        // 创建3D星空
+        function createStarField() {
+            for (let i = 0; i < 400; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                
+                // 随机大小
+                const size = Math.random() * 3 + 1;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                
+                // 随机位置和深度
+                const x = Math.random() * 100;
+                const y = Math.random() * 100;
+                const depth = Math.random() * 1000;
+                
+                star.style.left = `${x}%`;
+                star.style.top = `${y}%`;
+                
+                // 3D效果
+                star.style.transform = `translateZ(${depth}px)`;
+                
+                // 随机动画
+                const duration = Math.random() * 5 + 3;
+                const delay = Math.random() * 5;
+                star.style.animationDuration = `${duration}s`;
+                star.style.animationDelay = `${delay}s`;
+                
+                starField.appendChild(star);
+            }
+        }
+        
+        // 创建树上的条纹装饰
+        function createTreeStripes() {
+            for (let i = 0; i < 4; i++) {
+                const stripe = document.createElement('div');
+                stripe.classList.add('tree-stripe');
+                
+                // 水平条纹位置
+                const bottom = 100 + i * 120;
+                stripe.style.bottom = `${bottom}px`;
+                stripe.style.left = '50%';
+                stripe.style.transform = 'translateX(-50%)';
+                
+                // 随机宽度
+                const width = Math.random() * 200 + 100;
+                stripe.style.width = `${width}px`;
+                
+                luxuryTree.appendChild(stripe);
+            }
+        }
+        
+        // 创建豪华装饰品
+        function createLuxuryOrnaments() {
+            for (let i = 0; i < ornamentCount; i++) {
+                createLuxuryOrnament();
+            }
+        }
+        
+        function createLuxuryOrnament() {
+            const ornament = document.createElement('div');
+            ornament.classList.add('luxury-ornament');
+            
+            // 随机选择宝石颜色
+            const color = jewelColors[Math.floor(Math.random() * jewelColors.length)];
+            ornament.style.backgroundColor = color;
+            ornament.style.boxShadow = `0 0 30px ${color}`;
+            
+            // 随机位置在树上
+            const bottom = Math.random() * 70 + 10; // 10% 到 80%
+            const left = Math.random() * 80 + 10; // 10% 到 90%
+            ornament.style.bottom = `${bottom}%`;
+            ornament.style.left = `${left}%`;
+            
+            // 添加点击事件
+            ornament.addEventListener('click', function(e) {
+                e.stopPropagation();
+                createOrnamentExplosion(this);
+                ornamentSound.currentTime = 0;
+                ornamentSound.play();
+                
+                // 增加点击计数
+                clickCount++;
+                clickCountElement.textContent = clickCount;
+                updateMagicLevel();
+            });
+            
+            luxuryTree.appendChild(ornament);
+        }
+        
+        // 创建豪华彩灯
+        function createLuxuryLights() {
+            for (let i = 0; i < lightCount; i++) {
+                createLuxuryLight();
+            }
+        }
+        
+        function createLuxuryLight() {
+            const light = document.createElement('div');
+            light.classList.add('luxury-light');
+            
+            // 随机颜色
+            const colors = ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff', '#00ffff'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            light.style.backgroundColor = color;
+            light.style.boxShadow = `0 0 25px ${color}`;
+            
+            // 随机位置在树上（沿着树的轮廓）
+            const bottom = Math.random() * 85 + 5; // 5% 到 90%
+            let left;
+            
+            // 根据高度计算左右边界（模拟三角形轮廓）
+            if (bottom < 20) {
+                left = Math.random() * 30 + 35; // 35% 到 65%
+            } else if (bottom < 40) {
+                left = Math.random() * 40 + 30; // 30% 到 70%
+            } else if (bottom < 60) {
+                left = Math.random() * 50 + 25; // 25% 到 75%
+            } else if (bottom < 80) {
+                left = Math.random() * 60 + 20; // 20% 到 80%
+            } else {
+                left = Math.random() * 70 + 15; // 15% 到 85%
+            }
+            
+            light.style.bottom = `${bottom}%`;
+            light.style.left = `${left}%`;
+            
+            // 随机动画延迟
+            light.style.animationDelay = `${Math.random() * 2}s`;
+            
+            lightString.appendChild(light);
+        }
+        
+        // 创建豪华礼物
+        function createLuxuryGifts() {
+            for (let i = 0; i < giftCount; i++) {
+                createLuxuryGift();
+            }
+        }
+        
+        function createLuxuryGift() {
+            const gift = document.createElement('div');
+            gift.classList.add('luxury-gift');
+            
+            // 随机大小
+            const size = Math.random() * 100 + 80; // 80px 到 180px
+            gift.style.width = `${size}px`;
+            gift.style.height = `${size * 0.7}px`;
+            
+            // 随机颜色
+            const colors = [
+                'linear-gradient(45deg, #ff3333, #ff6666)',
+                'linear-gradient(45deg, #33cc33, #66ff66)',
+                'linear-gradient(45deg, #3366ff, #6699ff)',
+                'linear-gradient(45deg, #ff33ff, #ff66ff)',
+                'linear-gradient(45deg, #ff9933, #ffcc66)',
+                'linear-gradient(45deg, #33ffff, #66ffff)'
+            ];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            gift.style.background = color;
+            
+            // 随机位置在礼物区
+            const order = giftDisplay.children.length;
+            gift.style.order = order;
+            
+            // 添加点击事件
+            gift.addEventListener('click', function(e) {
+                e.stopPropagation();
+                createGiftExplosion(this);
+                giftSound.currentTime = 0;
+                giftSound.play();
+                
+                // 增加点击计数
+                clickCount += 5;
+                clickCountElement.textContent = clickCount;
+                updateMagicLevel();
+            });
+            
+            // 添加丝带
+            const ribbonHorizontal = document.createElement('div');
+            ribbonHorizontal.classList.add('gift-ribbon', 'ribbon-horizontal');
+            gift.appendChild(ribbonHorizontal);
+            
+            const ribbonVertical = document.createElement('div');
+            ribbonVertical.classList.add('gift-ribbon', 'ribbon-vertical');
+            gift.appendChild(ribbonVertical);
+            
+            giftDisplay.appendChild(gift);
+        }
+        
+        // 创建雪花
+        function createSnowflakes() {
+            for (let i = 0; i < 80; i++) {
+                createSnowflake();
+            }
+        }
+        
+        function createSnowflake() {
+            const snowflake = document.createElement('div');
+            snowflake.classList.add('snowflake');
+            snowflake.innerHTML = '<i class="fas fa-snowflake"></i>';
+            
+            // 随机大小
+            const size = Math.random() * 25 + 15;
+            snowflake.style.fontSize = `${size}px`;
+            
+            // 随机位置
+            snowflake.style.left = `${Math.random() * 100}%`;
+            snowflake.style.top = `-${size}px`;
+            
+            // 随机动画
+            const duration = Math.random() * 15 + 10;
+            snowflake.style.animationDuration = `${duration}s`;
+            
+            // 随机动画延迟
+            snowflake.style.animationDelay = `${Math.random() * 5}s`;
+            
+            luxurySnow.appendChild(snowflake);
+            
+            // 雪花落地后重新开始
+            setTimeout(() => {
+                if (isSnowing && snowflake.parentNode) {
+                    snowflake.remove();
+                    createSnowflake();
+                }
+            }, duration * 1000);
+        }
+        
+        // 处理点击事件
+        function handleClick(event) {
+            // 更新点击计数器
+            clickCount++;
+            clickCountElement.textContent = clickCount;
+            
+            // 根据魔法等级决定效果强度
+            let effectCount = 1;
+            if (magicLevel >= 3) effectCount = 2;
+            if (magicLevel >= 6) effectCount = 3;
+            if (magicLevel >= 9) effectCount = 4;
+            
+            for (let i = 0; i < effectCount; i++) {
+                // 随机决定产生哪种效果
+                const effectType = Math.floor(Math.random() * 6);
+                
+                switch(effectType) {
+                    case 0:
+                        createSparkleExplosion(event.clientX, event.clientY);
+                        break;
+                    case 1:
+                        createColorfulFirework(event.clientX, event.clientY);
+                        break;
+                    case 2:
+                        createMagicRing(event.clientX, event.clientY);
+                        break;
+                    case 3:
+                        createParticleWave(event.clientX, event.clientY);
+                        break;
+                    case 4:
+                        createStarBurst(event.clientX, event.clientY);
+                        break;
+                    case 5:
+                        createGalaxyEffect(event.clientX, event.clientY);
+                        break;
+                }
+            }
+            
+            // 更新魔法等级
+            updateMagicLevel();
+            
+            // 每点击10次，添加一个新装饰品
+            if (clickCount % 10 === 0) {
+                addOrnament();
+            }
+            
+            // 每点击25次，添加一个新彩灯
+            if (clickCount % 25 === 0) {
+                addLight();
+            }
+            
+            // 每点击50次，添加一个新礼物
+            if (clickCount % 50 === 0) {
+                addGift();
+            }
+            
+            // 每点击100次，显示特殊消息
+            if (clickCount % 100 === 0) {
+                showSpecialMessage();
+            }
+            
+            // 每点击200次，触发超级效果
+            if (clickCount % 200 === 0) {
+                triggerSuperEffect();
+            }
+        }
+        
+        // 更新魔法等级
+        function updateMagicLevel() {
+            const newLevel = Math.min(Math.floor(clickCount / 50) + 1, 10);
+            if (newLevel > magicLevel) {
+                magicLevel = newLevel;
+                magicLevelElement.textContent = magicLevel;
+                showLevelUpMessage();
+            }
+        }
+        
+        // 创建火花爆炸效果
+        function createSparkleExplosion(x, y) {
+            for (let i = 0; i < 20; i++) {
+                const spark = document.createElement('div');
+                spark.classList.add('interactive-effect');
+                spark.style.left = `${x}px`;
+                spark.style.top = `${y}px`;
+                spark.style.width = '8px';
+                spark.style.height = '8px';
+                spark.style.borderRadius = '50%';
+                spark.style.backgroundColor = jewelColors[Math.floor(Math.random() * jewelColors.length)];
+                spark.style.boxShadow = `0 0 15px ${spark.style.backgroundColor}`;
+                
+                document.body.appendChild(spark);
+                
+                // 随机方向
+                const angle = Math.random() * Math.PI * 2;
+                const distance = Math.random() * 100 + 50;
+                const duration = Math.random() * 0.8 + 0.5;
+                
+                // 动画
+                spark.animate([
+                    { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+                    { transform: `translate(${Math.cos(angle) * distance}px, ${Math.sin(angle) * distance}px) scale(0)`, opacity: 0 }
+                ], {
+                    duration: duration * 1000,
+                    easing: 'cubic-bezier(0.215, 0.61, 0.355, 1)'
+                }).onfinish = () => spark.remove();
+            }
+        }
+        
+        // 创建彩色烟花
+        function createColorfulFirework(x, y) {
+            // 创建上升的烟花
+            const firework = document.createElement('div');
+            firework.classList.add('luxury-firework');
+            firework.style.left = `${x}px`;
+            firework.style.top = `${y}px`;
+            
+            // 随机颜色
+            const color = jewelColors[Math.floor(Math.random() * jewelColors.length)];
+            firework.style.backgroundColor = color;
+            firework.style.boxShadow = `0 0 20px ${color}`;
+            
+            document.body.appendChild(firework);
+            
+            // 烟花爆炸效果
+            setTimeout(() => {
+                // 移除上升的烟花
+                firework.remove();
+                
+                // 创建爆炸粒子
+                for (let i = 0; i < 40; i++) {
+                    createFireworkParticle(x, y - 400);
+                }
+            }, 1800);
+        }
+        
+        // 创建烟花粒子
+        function createFireworkParticle(x, y) {
+            const particle = document.createElement('div');
+            particle.classList.add('interactive-effect');
+            particle.style.left = `${x}px`;
+            particle.style.top = `${y}px`;
+            particle.style.width = '10px';
+            particle.style.height = '10px';
+            particle.style.borderRadius = '50%';
+            
+            // 随机颜色
+            const color = jewelColors[Math.floor(Math.random() * jewelColors.length)];
+            particle.style.backgroundColor = color;
+            particle.style.boxShadow = `0 0 15px ${color}`;
+            
+            document.body.appendChild(particle);
+            
+            // 随机方向
+            const angle = Math.random() * Math.PI * 2;
+            const velocity = Math.random() * 6 + 3;
+            const vx = Math.cos(angle) * velocity;
+            const vy = Math.sin(angle) * velocity;
+            
+            // 粒子动画
+            let posX = x;
+            let posY = y;
+            let opacity = 1;
+            const particleInterval = setInterval(() => {
+                posX += vx;
+                posY += vy;
+                opacity -= 0.02;
+                
+                particle.style.left = `${posX}px`;
+                particle.style.top = `${posY}px`;
+                particle.style.opacity = opacity;
+                
+                if (opacity <= 0) {
+                    clearInterval(particleInterval);
+                    particle.remove();
+                }
+            }, 20);
+        }
+        
+        // 创建魔法环效果
+        function createMagicRing(x, y) {
+            const rings = 3;
+            
+            for (let r = 0; r < rings; r++) {
+                setTimeout(() => {
+                    for (let i = 0; i < 24; i++) {
+                        const dot = document.createElement('div');
+                        dot.classList.add('interactive-effect');
+                        dot.style.left = `${x}px`;
+                        dot.style.top = `${y}px`;
+                        dot.style.width = '12px';
+                        dot.style.height = '12px';
+                        dot.style.borderRadius = '50%';
+                        
+                        // 彩虹色
+                        const hue = (i * 15 + r * 40) % 360;
+                        dot.style.backgroundColor = `hsl(${hue}, 100%, 60%)`;
+                        dot.style.boxShadow = `0 0 20px hsl(${hue}, 100%, 60%)`;
+                        
+                        document.body.appendChild(dot);
+                        
+                        // 环形动画
+                        const angle = i * (Math.PI / 12);
+                        const radius = 30 + r * 40;
+                        let currentRadius = 0;
+                        const ringInterval = setInterval(() => {
+                            currentRadius += 5;
+                            const ringX = x + Math.cos(angle) * currentRadius;
+                            const ringY = y + Math.sin(angle) * currentRadius;
+                            
+                            dot.style.left = `${ringX}px`;
+                            dot.style.top = `${ringY}px`;
+                            dot.style.opacity = 1 - (currentRadius / 200);
+                            
+                            if (currentRadius > 200) {
+                                clearInterval(ringInterval);
+                                dot.remove();
+                            }
+                        }, 20);
+                    }
+                }, r * 200);
+            }
+        }
+        
+        // 创建粒子波效果
+        function createParticleWave(x, y) {
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const waveCount = 5;
+                    
+                    for (let w = 0; w < waveCount; w++) {
+                        const particle = document.createElement('div');
+                        particle.classList.add('interactive-effect');
+                        particle.style.left = `${x}px`;
+                        particle.style.top = `${y}px`;
+                        particle.style.width = '10px';
+                        particle.style.height = '10px';
+                        particle.style.borderRadius = '50%';
+                        
+                        // 随机颜色
+                        const color = jewelColors[Math.floor(Math.random() * jewelColors.length)];
+                        particle.style.backgroundColor = color;
+                        particle.style.boxShadow = `0 0 15px ${color}`;
+                        
+                        document.body.appendChild(particle);
+                        
+                        // 波浪动画
+                        const angle = (w * (Math.PI * 2 / waveCount)) + (i * 0.3);
+                        const distance = 150;
+                        const waveX = x + Math.cos(angle) * distance;
+                        const waveY = y + Math.sin(angle) * distance;
+                        
+                        particle.animate([
+                            { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+                            { transform: `translate(${waveX - x}px, ${waveY - y}px) scale(0)`, opacity: 0 }
+                        ], {
+                            duration: 1200,
+                            easing: 'cubic-bezier(0.215, 0.61, 0.355, 1)'
+                        }).onfinish = () => particle.remove();
+                    }
+                }, i * 30);
+            }
+        }
+        
+        // 创建星星爆发效果
+        function createStarBurst(x, y) {
+            for (let i = 0; i < 24; i++) {
+                const star = document.createElement('div');
+                star.classList.add('interactive-effect');
+                star.style.left = `${x}px`;
+                star.style.top = `${y}px`;
+                star.innerHTML = '<i class="fas fa-star"></i>';
+                star.style.fontSize = '20px';
+                star.style.color = jewelColors[Math.floor(Math.random() * jewelColors.length)];
+                
+                document.body.appendChild(star);
+                
+                // 星星动画
+                const angle = i * (Math.PI / 12);
+                const distance = 150;
+                const starX = x + Math.cos(angle) * distance;
+                const starY = y + Math.sin(angle) * distance;
+                
+                star.animate([
+                    { transform: 'translate(0, 0) rotate(0deg) scale(0)', opacity: 0 },
+                    { transform: 'translate(0, 0) rotate(0deg) scale(1)', opacity: 1 },
+                    { transform: `translate(${starX - x}px, ${starY - y}px) rotate(360deg) scale(0)`, opacity: 0 }
+                ], {
+                    duration: 1500,
+                    easing: 'cubic-bezier(0.215, 0.61, 0.355, 1)'
+                }).onfinish = () => star.remove();
+            }
+        }
+        
+        // 创建银河效果
+        function createGalaxyEffect(x, y) {
+            // 创建中心点
+            const center = document.createElement('div');
+            center.classList.add('interactive-effect');
+            center.style.left = `${x}px`;
+            center.style.top = `${y}px`;
+            center.style.width = '0';
+            center.style.height = '0';
+            center.style.borderRadius = '50%';
+            center.style.backgroundColor = 'white';
+            center.style.boxShadow = '0 0 100px white';
+            
+            document.body.appendChild(center);
+            
+            // 中心点膨胀效果
+            center.animate([
+                { width: '0px', height: '0px', opacity: 1 },
+                { width: '200px', height: '200px', opacity: 0 }
+            ], {
+                duration: 800,
+                easing: 'cubic-bezier(0.215, 0.61, 0.355, 1)'
+            }).onfinish = () => center.remove();
+            
+            // 创建旋转粒子
+            for (let i = 0; i < 60; i++) {
+                setTimeout(() => {
+                    const particle = document.createElement('div');
+                    particle.classList.add('interactive-effect');
+                    particle.style.left = `${x}px`;
+                    particle.style.top = `${y}px`;
+                    particle.style.width = '8px';
+                    particle.style.height = '8px';
+                    particle.style.borderRadius = '50%';
+                    
+                    // 随机颜色
+                    const hue = Math.random() * 360;
+                    particle.style.backgroundColor = `hsl(${hue}, 100%, 60%)`;
+                    particle.style.boxShadow = `0 0 15px hsl(${hue}, 100%, 60%)`;
+                    
+                    document.body.appendChild(particle);
+                    
+                    // 螺旋动画
+                    const startAngle = Math.random() * Math.PI * 2;
+                    let angle = startAngle;
+                    let radius = 0;
+                    const spiralInterval = setInterval(() => {
+                        angle += 0.1;
+                        radius += 3;
+                        
+                        const spiralX = x + Math.cos(angle) * radius;
+                        const spiralY = y + Math.sin(angle) * radius;
+                        
+                        particle.style.left = `${spiralX}px`;
+                        particle.style.top = `${spiralY}px`;
+                        particle.style.opacity = 1 - (radius / 300);
+                        
+                        if (radius > 300) {
+                            clearInterval(spiralInterval);
+                            particle.remove();
+                        }
+                    }, 20);
+                }, i * 20);
+            }
+        }
+        
+        // 装饰品爆炸效果
+        function createOrnamentExplosion(ornament) {
+            const rect = ornament.getBoundingClientRect();
+            const x = rect.left + rect.width / 2;
+            const y = rect.top + rect.height / 2;
+            
+            createSparkleExplosion(x, y);
+            
+            // 装饰品抖动效果
+            ornament.style.animation = 'none';
+            ornament.offsetHeight; // 触发重排
+            ornament.style.animation = 'none';
+            
+            setTimeout(() => {
+                ornament.style.animation = '';
+            }, 100);
+        }
+        
+        // 礼物爆炸效果
+        function createGiftExplosion(gift) {
+            const rect = gift.getBoundingClientRect();
+            const x = rect.left + rect.width / 2;
+            const y = rect.top + rect.height / 2;
+            
+            createStarBurst(x, y);
+            
+            // 礼物跳动效果
+            gift.style.transform = 'translateY(-50px) scale(1.2)';
+            
+            setTimeout(() => {
+                gift.style.transform = '';
+            }, 500);
+        }
+        
+        // 显示升级消息
+        function showLevelUpMessage() {
+            const message = document.createElement('div');
+            message.classList.add('interactive-effect');
+            message.style.left = '50%';
+            message.style.top = '50%';
+            message.style.transform = 'translate(-50%, -50%)';
+            message.style.fontSize = '3rem';
+            message.style.fontFamily = "'Great Vibes', cursive";
+            message.style.color = '#ffd700';
+            message.style.textShadow = '0 0 30px gold';
+            message.style.textAlign = 'center';
+            message.style.pointerEvents = 'none';
+            message.style.zIndex = '2000';
+            message.innerHTML = `魔法等级提升!<br><span style="font-size:4rem;">${magicLevel}</span>`;
+            
+            document.body.appendChild(message);
+            
+            // 动画
+            message.animate([
+                { transform: 'translate(-50%, -50%) scale(0.5)', opacity: 0 },
+                { transform: 'translate(-50%, -50%) scale(1)', opacity: 1 },
+                { transform: 'translate(-50%, -150%) scale(0.5)', opacity: 0 }
+            ], {
+                duration: 2000,
+                easing: 'cubic-bezier(0.215, 0.61, 0.355, 1)'
+            }).onfinish = () => message.remove();
+        }
+        
+        // 显示特殊消息
+        function showSpecialMessage() {
+            const messages = [
+                "太棒了！节日魔法正在增强！",
+                "圣诞精灵正在为您工作！",
+                "您的点击创造了节日奇迹！",
+                "魔法等级越高，效果越惊人！",
+                "继续点击，发现更多惊喜！"
+            ];
+            
+            const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+            
+            festiveMessage.innerHTML = `
+                <h3 class="message-title">🎉 节日奇迹 🎉</h3>
+                <p>${randomMessage}</p>
+                <p>点击次数: ${clickCount} | 魔法等级: ${magicLevel}</p>
+            `;
+            
+            // 消息闪烁效果
+            festiveMessage.style.animation = 'none';
+            festiveMessage.offsetHeight;
+            festiveMessage.style.animation = 'messageFloat 6s infinite ease-in-out';
+        }
+        
+        // 触发超级效果
+        function triggerSuperEffect() {
+            // 在屏幕多个位置触发烟花
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    const x = Math.random() * window.innerWidth;
+                    const y = Math.random() * window.innerHeight;
+                    createColorfulFirework(x, y);
+                }, i * 300);
+            }
+            
+            // 显示超级消息
+            festiveMessage.innerHTML = `
+                <h3 class="message-title">✨ 超级魔法激活 ✨</h3>
+                <p>恭喜您达到了 ${clickCount} 次点击！</p>
+                <p>节日魔法已经达到顶峰！</p>
+            `;
+            
+            // 所有装饰品闪烁
+            const ornaments = document.querySelectorAll('.luxury-ornament');
+            ornaments.forEach(ornament => {
+                ornament.style.animation = 'none';
+                ornament.offsetHeight;
+                
+                const originalColor = ornament.style.backgroundColor;
+                ornament.style.backgroundColor = '#ffffff';
+                ornament.style.boxShadow = '0 0 40px white';
+                
+                setTimeout(() => {
+                    ornament.style.backgroundColor = originalColor;
+                    ornament.style.boxShadow = `0 0 30px ${originalColor}`;
+                    ornament.style.animation = '';
+                }, 500);
+            });
+        }
+        
+        // 添加装饰品
+        function addOrnament() {
+            createLuxuryOrnament();
+            ornamentCount++;
+            ornamentCountElement.textContent = ornamentCount;
+        }
+        
+        // 添加彩灯
+        function addLight() {
+            createLuxuryLight();
+            lightCount++;
+            lightCountElement.textContent = lightCount;
+        }
+        
+        // 添加礼物
+        function addGift() {
+            createLuxuryGift();
+            giftCount++;
+            giftCountElement.textContent = giftCount;
+        }
+        
+        // 初始化
+        function init() {
+            // 创建星空
+            createStarField();
+            
+            // 创建树上的条纹
+            createTreeStripes();
+            
+            // 创建装饰品
+            createLuxuryOrnaments();
+            
+            // 创建彩灯
+            createLuxuryLights();
+            
+            // 创建礼物
+            createLuxuryGifts();
+            
+            // 创建雪花
+            if (isSnowing) {
+                createSnowflakes();
+            }
+            
+            // 添加点击事件监听器
+            document.addEventListener('click', handleClick);
+            
+            // 初始点击计数显示
+            clickCountElement.textContent = clickCount;
+            ornamentCountElement.textContent = ornamentCount;
+            lightCountElement.textContent = lightCount;
+            giftCountElement.textContent = giftCount;
+            magicLevelElement.textContent = magicLevel;
+            
+            // 播放背景音乐
+            bgMusic.volume = 0.5;
+            bgMusic.play().catch(e => {
+                console.log("自动播放被阻止，请点击音乐按钮");
+                musicStatus.textContent = "音乐:关";
+                isMusicPlaying = false;
+            });
+        }
+        
+        // 事件监听器
+        musicToggle.addEventListener('click', function() {
+            if (isMusicPlaying) {
+                bgMusic.pause();
+                musicStatus.textContent = "音乐:关";
+            } else {
+                bgMusic.play();
+                musicStatus.textContent = "音乐:开";
+            }
+            isMusicPlaying = !isMusicPlaying;
+        });
+        
+        snowToggle.addEventListener('click', function() {
+            if (isSnowing) {
+                luxurySnow.innerHTML = '';
+                snowStatus.textContent = "雪花:关";
+            } else {
+                createSnowflakes();
+                snowStatus.textContent = "雪花:开";
+            }
+            isSnowing = !isSnowing;
+        });
+        
+        addOrnamentsBtn.addEventListener('click', function() {
+            for (let i = 0; i < 3; i++) {
+                setTimeout(() => addOrnament(), i * 200);
+            }
+        });
+        
+        addLightsBtn.addEventListener('click', function() {
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => addLight(), i * 150);
+            }
+        });
+        
+        addGiftsBtn.addEventListener('click', function() {
+            for (let i = 0; i < 2; i++) {
+                setTimeout(() => addGift(), i * 300);
+            }
+        });
+        
+        fireworksBtn.addEventListener('click', function() {
+            // 在随机位置创建多个烟花
+            for (let i = 0; i < 8; i++) {
+                setTimeout(() => {
+                    const x = Math.random() * window.innerWidth;
+                    const y = Math.random() * window.innerHeight * 0.7 + window.innerHeight * 0.3;
+                    createColorfulFirework(x, y);
+                }, i * 200);
+            }
+        });
+        
+        twinkleModeBtn.addEventListener('click', function() {
+            isTwinkleMode = !isTwinkleMode;
+            
+            const lights = document.querySelectorAll('.luxury-light');
+            lights.forEach(light => {
+                if (isTwinkleMode) {
+                    light.style.animationDuration = '0.5s';
+                } else {
+                    light.style.animationDuration = '2s';
+                }
+            });
+            
+            twinkleModeBtn.innerHTML = isTwinkleMode ? 
+                '<i class="fas fa-star"></i> 闪烁模式:开' : 
+                '<i class="fas fa-star"></i> 闪烁模式:关';
+        });
+        
+        magicBoostBtn.addEventListener('click', function() {
+            isMagicBoostActive = !isMagicBoostActive;
+            
+            if (isMagicBoostActive) {
+                // 激活魔法增强
+                clickCount += 100;
+                clickCountElement.textContent = clickCount;
+                updateMagicLevel();
+                
+                magicBoostBtn.innerHTML = '<i class="fas fa-magic"></i> 魔法增强:开';
+                
+                // 激活增强效果
+                document.body.style.cursor = 'url("data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'32\' height=\'32\' viewBox=\'0 0 32 32\'><circle cx=\'16\' cy=\'16\' r=\'15\' fill=\'%23ff00ff\' opacity=\'0.9\'/><circle cx=\'16\' cy=\'16\' r=\'8\' fill=\'%2300ffff\' opacity=\'0.9\'/></svg>") 16 16, auto';
+                
+                // 显示激活消息
+                festiveMessage.innerHTML = `
+                    <h3 class="message-title">🔮 魔法增强激活 🔮</h3>
+                    <p>所有效果已增强！</p>
+                    <p>点击将产生更多魔法！</p>
+                `;
+                
+                // 10秒后自动关闭
+                setTimeout(() => {
+                    if (isMagicBoostActive) {
+                        isMagicBoostActive = false;
+                        magicBoostBtn.innerHTML = '<i class="fas fa-magic"></i> 魔法增强';
+                        document.body.style.cursor = 'url("data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'32\' height=\'32\' viewBox=\'0 0 32 32\'><circle cx=\'16\' cy=\'16\' r=\'14\' fill=\'%23ffd700\' opacity=\'0.8\'/><circle cx=\'16\' cy=\'16\' r=\'8\' fill=\'%23ff3333\' opacity=\'0.9\'/></svg>") 16 16, auto';
+                        
+                        festiveMessage.innerHTML = `
+                            <h3 class="message-title">节日魔法指南</h3>
+                            <p>✨ 点击屏幕任意位置释放节日魔法</p>
+                            <p>🎄 点击装饰品可以与之互动</p>
+                            <p>🎁 点击礼物盒会有惊喜</p>
+                            <p>🌟 使用控制面板定制您的圣诞体验</p>
+                            <p>🎶 更多点击 = 更多魔法！</p>
+                        `;
+                    }
+                }, 10000);
+            } else {
+                magicBoostBtn.innerHTML = '<i class="fas fa-magic"></i> 魔法增强';
+            }
+        });
+        
+        // 初始化应用
+        window.addEventListener('DOMContentLoaded', init);
+        
+        // 响应窗口大小变化
+        window.addEventListener('resize', function() {
+            // 可以在这里添加响应式调整的代码
+        });
+    </script>
+</body>
+</html>
+               
+yy.html
+Displaying yy.html.
